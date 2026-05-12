@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Codex Clone | Premium Web Templates</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">CODEX STORE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/templates" class="btn btn-primary">Browse Templates</a>
+            <% if (admin) { %>
+                <a href="/admin/dashboard" style="font-size: 0.8rem; opacity: 0.6;">Dashboard</a>
+                <a href="/logout" style="font-size: 0.8rem; opacity: 0.6;">Logout</a>
+            <% } else if (typeof user !== 'undefined' && user) { %>
+                <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+            <% } else { %>
+                <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Login</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build Your Website Faster</h1>
+            <p>We provide high-quality, responsive, and SEO-friendly HTML templates for businesses, portfolios, and
+                e-commerce stores.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 2rem;">
+                <a href="/templates" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Explore All
+                    Templates</a>
+                <a href="#features" class="btn"
+                    style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); padding: 1rem 2rem;">Learn
+                    More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Total Detail / Features Section -->
+    <section id="features" class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Why Choose Codex Store?</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">Everything you need to launch a
+                professional website in minutes. Our templates are crafted with precision and modern web standards.</p>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <i class="fas fa-bolt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+                <h3>Lightning Fast</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Optimized for speed and performance. Every
+                    template scores high on Core Web Vitals.</p>
+            </div>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <i class="fas fa-mobile-alt"
+                    style="font-size: 3rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+                <h3>Fully Responsive</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Looks amazing on desktops, tablets, and
+                    smartphones. Mobile-first design approach.</p>
+            </div>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <i class="fas fa-code" style="font-size: 3rem; color: #10b981; margin-bottom: 1.5rem;"></i>
+                <h3>Clean Code</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">W3C validated HTML5 & CSS3 code. Easy to
+                    customize for developers and beginners.</p>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 6rem; background: var(--glass); padding: 4rem; border-radius: 30px; border: 1px solid var(--glass-border);">
+            <div style="display: flex; gap: 4rem; align-items: center;">
+                <div style="flex: 1;">
+                    <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">The Ultimate Marketplace for Web Solutions</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Codex Store is more than just a template
+                        shop. It's a platform built for creators. Whether you're a freelancer building sites for clients
+                        or a business owner looking for a digital home, we have you covered.</p>
+                    <ul style="list-style: none; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--primary); margin-right: 10px;"></i> 100+ Premium Templates Added
+                            Monthly</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--primary); margin-right: 10px;"></i> Advanced Live Preview with
+                            Device Toggles</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--primary); margin-right: 10px;"></i> One-time Payment, Lifetime
+                            Updates</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                style="color: var(--primary); margin-right: 10px;"></i> Premium Support 24/7</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
+                        style="width: 100%; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Codex Store. All rights reserved.</p>
+        <div style="margin-top: 1rem; color: var(--text-muted);">
+            Inspired by HTMLCodex
+        </div>
+    </footer>
+</body>
+
+</html>

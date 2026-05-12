@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Codex Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="form-container" style="max-width: 900px; margin: 2rem auto;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Checkout Portal</h2>
+
+        <!-- Summary Section -->
+        <div
+            style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Product</p>
+                <h3 style="margin: 0;">
+                    <%= template.title %>
+                </h3>
+            </div>
+            <div style="text-align: right;">
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Total Price</p>
+                <h2 style="margin: 0; color: var(--secondary);">$<%= template.price %>
+                </h2>
+            </div>
+        </div>
+
+        <form action="/payment-success/<%= template.id %>" method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+                <!-- Option 1: Dynamic Auto-Price QR -->
+                <div
+                    style="background: rgba(255,255,255,0.03); padding: 2rem; border-radius: 20px; border: 2px solid var(--primary); text-align: center; position: relative; overflow: hidden;">
+                    <div
+                        style="position: absolute; top: 10px; right: 10px; background: var(--primary); color: white; padding: 2px 10px; border-radius: 20px; font-size: 0.6rem; font-weight: 800;">
+                        AUTO-PRICE</div>
+                    <p style="font-weight: 600; margin-bottom: 1.5rem; color: var(--primary);"><i
+                            class="fas fa-bolt"></i> Option 1: Fast Checkout</p>
+                    <div
+                        style="background: white; padding: 15px; border-radius: 15px; display: inline-block; margin-bottom: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <img src="<%= qrUrl %>" alt="Dynamic QR" style="width: 200px; height: 200px;">
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">Scan this and the amount
+                        <b>$<%= template.price %></b> will be added automatically.</p>
+                </div>
+
+                <!-- Option 2: Admin's Official QR or Card -->
+                <div
+                    style="background: rgba(255,255,255,0.03); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border); text-align: center;">
+                    <% if (locals.uploadedQr) { %>
+                        <p style="font-weight: 600; margin-bottom: 1.5rem; color: #f59e0b;"><i
+                                class="fas fa-id-badge"></i> Option 2: Official QR</p>
+                        <div
+                            style="background: white; padding: 15px; border-radius: 15px; display: inline-block; margin-bottom: 1rem;">
+                            <img src="<%= uploadedQr %>" alt="Official QR"
+                                style="width: 200px; height: 200px; object-fit: contain;">
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">This is the admin's official QR. Amount
+                            might need to be entered manually.</p>
+                        <% } else { %>
+                            <p style="font-weight: 600; margin-bottom: 1.5rem; color: #f59e0b;"><i
+                                    class="fas fa-credit-card"></i> Option 2: Card Payment</p>
+                            <div style="text-align: left;">
+                                <div class="form-group"><label>Card Number</label><input type="text"
+                                        placeholder="XXXX XXXX XXXX XXXX" style="background: rgba(0,0,0,0.2);"></div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                    <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"
+                                            style="background: rgba(0,0,0,0.2);"></div>
+                                    <div class="form-group"><label>CVV</label><input type="password" placeholder="***"
+                                            style="background: rgba(0,0,0,0.2);"></div>
+                                </div>
+                            </div>
+                            <% } %>
+                </div>
+            </div>
+
+            <!-- Transaction Reference -->
+            <div
+                style="margin-top: 2rem; background: var(--glass); padding: 2rem; border-radius: 20px; border: 1px solid var(--primary); text-align: center;">
+                <h3 style="margin-bottom: 1rem; color: #10b981;"><i class="fas fa-receipt"></i> Step 2: Confirmation
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Once payment is done, enter your <b>Transaction UTR / Reference Number</b> below.
+                </p>
+                <div class="form-group" style="max-width: 500px; margin: 0 auto;">
+                    <input type="text" name="refNo" placeholder="Enter Ref Number" required
+                        style="width: 100%; padding: 1rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--primary); color: white; font-size: 1.1rem; text-align: center;">
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; max-width: 500px; padding: 1.2rem; font-size: 1.1rem; font-weight: 700; margin-top: 1.5rem;">
+                    Confirm & Download Now
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - <%= template.title %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .preview-header {
+            height: 70px;
+            background: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            border-bottom: 2px solid var(--primary);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .preview-frame-container {
+            height: calc(100vh - 70px);
+            width: 100%;
+            background: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .device-toggles {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+
+        .device-icon {
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .device-icon.active {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="preview-header">
+        <div style="display: flex; align-items: center;">
+            <a href="/" class="logo" style="font-size: 1.2rem; margin-right: 30px;">CODEX</a>
+            <h2 style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">
+                <%= template.title %>
+            </h2>
+        </div>
+
+        <div class="device-toggles">
+            <div class="device-icon active" id="desktopBtn" onclick="resizeFrame('100%', 'desktopBtn')"
+                title="Desktop View">
+                <i class="fas fa-desktop"></i>
+            </div>
+            <div class="device-icon" id="laptopBtn" onclick="resizeFrame('1024px', 'laptopBtn')" title="Laptop View">
+                <i class="fas fa-laptop"></i>
+            </div>
+            <div class="device-icon" id="tabletBtn" onclick="resizeFrame('768px', 'tabletBtn')" title="Tablet View">
+                <i class="fas fa-tablet-alt"></i>
+            </div>
+            <div class="device-icon" id="mobileBtn" onclick="resizeFrame('375px', 'mobileBtn')" title="Mobile View">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="/checkout/<%= template.id %>" class="btn btn-primary"
+                style="padding: 8px 20px; font-size: 0.9rem;">
+                <i class="fas fa-shopping-cart"></i> Buy Now
+            </a>
+            <a href="/template/<%= template.id %>" class="close-btn"><i class="fas fa-times"></i></a>
+        </div>
+    </div>
+
+    <div class="preview-frame-container">
+        <iframe id="previewFrame" src="<%= template.previewUrl %>"></iframe>
+    </div>
+
+    <script>
+        // Disable Right Click to protect preview links
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        function resizeFrame(width, btnId) {
+            const frame = document.getElementById('previewFrame');
+            const container = document.querySelector('.preview-frame-container');
+
+            frame.style.width = width;
+            if (width === '100%') {
+                frame.style.boxShadow = 'none';
+                container.style.background = 'white';
+            } else {
+                frame.style.boxShadow = '0 0 50px rgba(0,0,0,0.5)';
+                container.style.display = 'flex';
+                container.style.justifyContent = 'center';
+                container.style.background = '#1e293b';
+                container.style.padding = '20px 0';
+            }
+
+            // Update active icon
+            document.querySelectorAll('.device-icon').forEach(icon => icon.classList.remove('active'));
+            document.getElementById(btnId).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

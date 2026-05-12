@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Codex Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="form-container" style="max-width: 500px;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Login</h2>
+        <form action="/login" method="POST">
+            <div style="display: flex; gap: 15px; margin-bottom: 1rem;">
+                <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                    <label>First Name</label>
+                    <input type="text" name="firstName" required placeholder="First name">
+                </div>
+                <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                    <label>Last Name</label>
+                    <input type="text" name="lastName" required placeholder="Last name">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Enter password">
+            </div>
+            <% if (locals.error) { %>
+                <p style="color: #ef4444; text-align: center; margin-bottom: 1rem;">
+                    <%= error %>
+                </p>
+                <% } %>
+                    <button class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+    </div>
+</body>
+
+</html>

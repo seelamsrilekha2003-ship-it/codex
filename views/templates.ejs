@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Templates | Codex Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo"><a href="/">CODEX STORE</a></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/templates">Templates</a>
+            <% if (admin) { %>
+                <a href="/admin/dashboard" style="font-size: 0.8rem; opacity: 0.6;">Console</a>
+                <a href="/logout" style="font-size: 0.8rem; opacity: 0.6;">Logout</a>
+            <% } else if (typeof user !== 'undefined' && user) { %>
+                <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</a>
+            <% } else { %>
+                <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Login</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Premium Templates</h1>
+                <p style="color: var(--text-muted);">Choose from our curated collection of professional designs.</p>
+            </div>
+            <form action="/templates" method="GET"
+                style="background: var(--glass); padding: 5px; border-radius: 12px; border: 1px solid var(--glass-border); display: flex;">
+                <input type="text" name="search" placeholder="Search templates..." value="<%= typeof search !== 'undefined' ? search : '' %>"
+                    style="border: none; background: transparent; padding: 10px 20px; width: 300px; color: var(--text-main);">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="grid">
+            <% templates.forEach(template=> { %>
+                <div class="card">
+                    <img src="<%= template.thumbnail %>" alt="<%= template.title %>" class="card-img">
+                    <div class="card-body">
+                        <span class="tag">
+                            <%= template.category %>
+                        </span>
+                        <h3 class="card-title" style="margin-top: 10px;">
+                            <%= template.title %>
+                        </h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            <%= template.description.substring(0, 80) %>...
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-price">$<%= template.price %></span>
+                            <a href="/template/<%= template.id %>" class="btn btn-primary">View Now</a>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+
+                    <% if (templates.length===0) { %>
+                        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem;">No
+                            templates found. Check back soon!</p>
+                        <% } %>
+        </div>
+    </div>
+
+    <footer style="margin-top: 4rem;">
+        <p>&copy; 2024 Codex Store. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

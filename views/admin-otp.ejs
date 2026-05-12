@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Access | Codex Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <h2 style="text-align: center; margin-bottom: 1rem;">Verify Identity</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+            A 4-digit code has been sent to <b>
+                <%= email %>
+            </b>.<br>
+            (Check your server console for the code)
+        </p>
+
+        <form action="/admin/verify-otp" method="POST">
+            <div class="form-group">
+                <label>Enter 4-Digit OTP</label>
+                <input type="text" name="otp" required maxlength="4" placeholder="0000"
+                    style="text-align: center; letter-spacing: 10px; font-size: 1.5rem;">
+            </div>
+
+            <% if (locals.error) { %>
+                <p style="color: #ef4444; text-align: center; margin-bottom: 1rem;">
+                    <%= error %>
+                </p>
+                <% } %>
+
+                    <button class="btn btn-primary" style="width: 100%;">Verify & Enter Console</button>
+        </form>
+    </div>
+</body>
+
+</html>
